@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Stock Market Predictor and Analyser </h1>
+<form method="POST">
+    <label>Stock Symbol:</label>
+    <input type="text" name="ticker" placeholder="e.g., AAPL" required>
+    <label>Budget (₹):</label>
+    <input type="number" name="budget" step="0.01" min="0" required>
+    <button type="submit">Check</button>
+</form>
+
+{% if warning %}
+<p class="warning">{{ warning }}</p>
+{% endif %}
+
+{% if stock_data %}
+<div class="stock-info">
+    <h3>{{ stock_data.ticker }}</h3>
+    <p>Price: ₹{{ stock_data.price }}</p>
+    <p>Qty: {{ stock_data.qty }}</p>
+    <p>Total: ₹{{ stock_data.total }}</p>
+    <p>Signal: <strong>{{ signal }}</strong></p>
+    {% if img_path %}
+    <img src="{{ url_for('static', filename=stock_data.ticker + '.png') }}" alt="Stock Chart">
+    {% endif %}
+    <a href="{{ url_for('buy_stock', ticker=stock_data.ticker, price=stock_data.price, qty=stock_data.qty) }}">
+        Buy
+    </a>
+</div>
+{% endif %}
+
+<h2>Trending Stocks</h2>
+<ul>
+    {% for stock in trending %}
+    <li>{{ stock.name }} ({{ stock.ticker }})</li>
+    {% endfor %}
+</ul>
+{% endblock %}

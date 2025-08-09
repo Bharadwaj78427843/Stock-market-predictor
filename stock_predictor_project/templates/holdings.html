@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your Holdings</h1>
+
+{% if stock_data %}
+<table>
+    <tr>
+        <th>Ticker</th>
+        <th>Buy Price (₹)</th>
+        <th>Qty</th>
+        <th>Current Price (₹)</th>
+        <th>Total Value (₹)</th>
+    </tr>
+    {% for stock in stock_data %}
+    <tr>
+        <td>{{ stock.ticker }}</td>
+        <td>{{ stock.purchase_price }}</td>
+        <td>{{ stock.qty }}</td>
+        <td>{{ stock.current_price }}</td>
+        <td>{{ stock.total_value }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No holdings yet.</p>
+{% endif %}
+
+{% if sell_warnings %}
+<h3>Sell Warnings</h3>
+<ul>
+    {% for warning in sell_warnings %}
+    <li class="warning">{{ warning }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+
+{% if buy_recommendations %}
+<h3>Buy Recommendations</h3>
+<ul>
+    {% for rec in buy_recommendations %}
+    <li class="success">{{ rec }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}
